@@ -1,0 +1,295 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía: De AI Studio a Google Cloud</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .step-content {
+            display: none;
+        }
+        .step-content.active {
+            display: block;
+        }
+        .step {
+            transition: all 0.3s ease;
+        }
+        .step.active {
+            background-color: #3b82f6; /* bg-blue-600 */
+            color: white;
+            border-color: #3b82f6; /* border-blue-600 */
+        }
+        .step.completed {
+            background-color: #16a34a; /* bg-green-600 */
+            color: white;
+            border-color: #16a34a; /* border-green-600 */
+        }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen flex items-center justify-center p-4">
+
+
+    <div class="bg-white w-full max-w-3xl rounded-2xl shadow-2xl overflow-hidden">
+        <div class="p-8 border-b">
+            <h1 class="text-3xl font-bold text-gray-800">Guía: Publicar tu App de AI Studio en Google Cloud</h1>
+            <p class="text-gray-600 mt-2">Pasos para obtener un enlace público, con foco en la opción de pago.</p>
+        </div>
+
+
+        <!-- Stepper Navigation -->
+        <div class="p-8 flex justify-between border-b overflow-x-auto">
+            <div id="step-nav-1" class="step active flex-shrink-0 flex flex-col items-center w-24">
+                <div class="rounded-full w-10 h-10 flex items-center justify-center border-2 border-gray-300 font-semibold text-gray-500">1</div>
+                <span class="text-xs font-medium text-center mt-2">AI Studio</span>
+            </div>
+            <div id="step-nav-2" class="step flex-shrink-0 flex flex-col items-center w-24">
+                <div class="rounded-full w-10 h-10 flex items-center justify-center border-2 border-gray-300 font-semibold text-gray-500">2</div>
+                <span class="text-xs font-medium text-center mt-2">Proyecto GCP</span>
+            </div>
+            <div id="step-nav-3" class="step flex-shrink-0 flex flex-col items-center w-24">
+                <div class="rounded-full w-10 h-10 flex items-center justify-center border-2 border-gray-300 font-semibold text-gray-500">3</div>
+                <span class="text-xs font-medium text-center mt-2">Facturación</span>
+            </div>
+            <div id="step-nav-4" class="step flex-shrink-0 flex flex-col items-center w-24">
+                <div class="rounded-full w-10 h-10 flex items-center justify-center border-2 border-gray-300 font-semibold text-gray-500">4</div>
+                <span class="text-xs font-medium text-center mt-2">Preparar App</span>
+            </div>
+            <div id="step-nav-5" class="step flex-shrink-0 flex flex-col items-center w-24">
+                <div class="rounded-full w-10 h-10 flex items-center justify-center border-2 border-gray-300 font-semibold text-gray-500">5</div>
+                <span class="text-xs font-medium text-center mt-2">Cloud Run</span>
+            </div>
+            <div id="step-nav-6" class="step flex-shrink-0 flex flex-col items-center w-24">
+                <div class="rounded-full w-10 h-10 flex items-center justify-center border-2 border-gray-300 font-semibold text-gray-500">6</div>
+                <span class="text-xs font-medium text-center mt-2">¡Enlace!</span>
+            </div>
+        </div>
+
+
+        <!-- Content Area -->
+        <div classs="p-8">
+           
+            <!-- Step 1 Content -->
+            <div id="step-content-1" class="step-content active p-8">
+                <h2 class="text-2xl font-semibold text-gray-800 mb-4">Paso 1: Obtener el Código de AI Studio</h2>
+                <p class="text-gray-700 mb-4">
+                    AI Studio es un entorno de prototipado. No está diseñado para hospedar aplicaciones públicas directamente. El primer paso es obtener el código que replica el comportamiento de tu "prompt".
+                </p>
+                <ol class="list-decimal list-inside text-gray-700 space-y-2">
+                    <li>Ve a tu proyecto en <a href="https://aistudio.google.com/" target="_blank" class="text-blue-600 hover:underline">Google AI Studio</a>.</li>
+                    <li>En la esquina superior derecha, haz clic en el botón <strong>"&lt;/&gt; Get Code"</strong> (Obtener código).</li>
+                    <li>Selecciona tu lenguaje preferido (ej. Python, Node.js, etc.).</li>
+                    <li>Copia este código. Lo necesitarás en un momento.</li>
+                    <li><strong>Importante:</strong> Este código incluirá tu <strong>API KEY</strong>. Deberás gestionarla de forma segura.</li>
+                </ol>
+            </div>
+
+
+            <!-- Step 2 Content -->
+            <div id="step-content-2" class="step-content p-8">
+                <h2 class="text-2xl font-semibold text-gray-800 mb-4">Paso 2: Configurar un Proyecto en Google Cloud (GCP)</h2>
+                <p class="text-gray-700 mb-4">
+                    Ahora, necesitas un lugar donde "vivirá" tu código. Usaremos Google Cloud Platform (GCP).
+                </p>
+                <ol class="list-decimal list-inside text-gray-700 space-y-2">
+                    <li>Ve a la <a href="https://console.cloud.google.com/" target="_blank" class="text-blue-600 hover:underline">Consola de Google Cloud</a>.</li>
+                    <li>Si no tienes uno, crea un nuevo proyecto. Dale un nombre descriptivo (ej. "Mi-App-IA").</li>
+                    <li>Google Cloud te asignará un ID de proyecto único.</li>
+                </ol>
+            </div>
+
+
+            <!-- Step 3 Content -->
+            <div id="step-content-3" class="step-content p-8">
+                <h2 class="text-2xl font-semibold text-gray-800 mb-4">Paso 3: Habilitar la Facturación (La Opción de Pago)</h2>
+                <p class="text-gray-700 mb-4">
+                    Este es el paso crucial que mencionaste. Para usar la mayoría de los servicios de GCP (incluidos los que dan enlaces públicos), necesitas una cuenta de facturación activa.
+                </p>
+                <div class="bg-yellow-50 border-l-4 border-yellow-400 p-4 my-4 rounded-r-lg">
+                    <p class="font-bold text-yellow-800">¿Por qué es necesario pagar?</p>
+                    <p class="text-yellow-700">
+                        Google Cloud requiere una tarjeta de crédito para verificar tu identidad y prevenir abusos. <strong>PERO, esto no significa que te vayan a cobrar inmediatamente.</strong>
+                    </p>
+                </div>
+                <ul class="list-disc list-inside text-gray-700 space-y-2">
+                    <li><strong>La Opción de "Pago" (Gratuita):</strong> El servicio que usaremos (Cloud Run) tiene un <strong>Nivel Gratuito (Free Tier)</strong> muy generoso.</li>
+                    <li><strong>Ejemplo del Nivel Gratuito:</strong> Generalmente incluye 2 millones de solicitudes y una cantidad significativa de cómputo (vCPU-segundos) y memoria (GB-segundos) al mes, <strong>sin coste</strong>.</li>
+                    <li><strong>Acción:</strong> Ve a la sección <strong>"Facturación" (Billing)</strong> en la consola de GCP.</li>
+                    <li>Crea una cuenta de facturación y asóciala a tu tarjeta de crédito.</li>
+                    <li>Finalmente, ve a tu proyecto y <strong>vincula esta cuenta de facturación</strong> al proyecto que creaste en el Paso 2.</li>
+                </ul>
+                <p class="mt-4 text-sm text-gray-600">
+                    <strong>Resumen:</strong> Habilitas la facturación, pero probablemente tu uso se mantendrá dentro del nivel gratuito si es una app pequeña.
+                </p>
+            </div>
+
+
+            <!-- Step 4 Content -->
+            <div id="step-content-4" class="step-content p-8">
+                <h2 class="text-2xl font-semibold text-gray-800 mb-4">Paso 4: Preparar tu Código como una App Web</h2>
+                <p class="text-gray-700 mb-4">
+                    El código de AI Studio es un script. Para que sea público en la web, debe ser un <strong>servidor web</strong> (ej. una API).
+                </p>
+                <p class="text-gray-700 mb-4">
+                    Deberás "envolver" tu código en un framework ligero como <strong>Flask</strong> (para Python) o <strong>Express</strong> (para Node.js).
+                </p>
+                <p class="text-gray-700 mb-4">
+                    Además, por seguridad, no pongas tu API Key directamente en el código. Usa <strong>Google Secret Manager</strong> para almacenarla de forma segura y llámala desde tu app.
+                </p>
+                <pre class="bg-gray-900 text-white p-4 rounded-lg overflow-x-auto text-sm">
+<code># Ejemplo simple con Flask (Python) - app.py
+from flask import Flask, request
+import google.generativeai as genai
+
+
+# ¡NO HAGAS ESTO! Usa Secret Manager en producción
+# genai.configure(api_key="TU_API_KEY_DE_AI_STUDIO")
+
+
+app = Flask(__name__)
+
+
+@app.route('/generate', methods=['POST'])
+def generate_text():
+    # Aquí configuras tu API Key de forma segura (ej. desde Secret Manager)
+    # genai.configure(api_key=get_secret())
+   
+    prompt = request.json.get('prompt')
+    model = genai.GenerativeModel('gemini-pro')
+    response = model.generate_content(prompt)
+   
+    return {"response": response.text}
+
+
+if __name__ == '__main__':
+    app.run(host='0.0.0.0', port=8080)
+</code></pre>
+            </div>
+
+
+            <!-- Step 5 Content -->
+            <div id="step-content-5" class="step-content p-8">
+                <h2 class="text-2xl font-semibold text-gray-800 mb-4">Paso 5: Desplegar en Google Cloud Run</h2>
+                <p class="text-gray-700 mb-4">
+                    Cloud Run es un servicio "serverless" que toma tu código y te da un enlace público. Es perfecto para esto.
+                </p>
+                <ol class="list-decimal list-inside text-gray-700 space-y-2">
+                    <li>En la consola de GCP, busca y ve a <strong>"Cloud Run"</strong>.</li>
+                    <li>Asegúrate de habilitar la <strong>"Cloud Run API"</strong> si te lo pide.</li>
+                    <li>Haz clic en <strong>"Crear Servicio" (Create Service)</strong>.</li>
+                    <li>Configura tu servicio:
+                        <ul>
+                            <li><strong>Fuente:</strong> Sube tu código (o conéctalo desde un repositorio Git).</li>
+                            <li><strong>Región:</strong> Elige una cercana a ti (ej. `europe-west1`).</li>
+                            <li><strong>Autenticación:</strong> ¡MUY IMPORTANTE! Para un enlace público, selecciona <strong>"Permitir invocaciones no autenticadas" (Allow unauthenticated invocations)</strong>.</li>
+                        </ul>
+                    </li>
+                    <li>Haz clic en <strong>"Crear"</strong>.</li>
+                </ol>
+            </div>
+
+
+            <!-- Step 6 Content -->
+            <div id="step-content-6" class="step-content p-8">
+                <h2 class="text-2xl font-semibold text-gray-800 mb-4">Paso 6: ¡Tu Enlace Público!</h2>
+                <p class="text-gray-700 mb-4">
+                    Después de unos minutos, Google Cloud terminará de desplegar tu aplicación.
+                </p>
+                <p class="text-gray-700 mb-4">
+                    En la página de detalles de tu servicio de Cloud Run, verás una <strong>URL</strong> en la parte superior.
+                </p>
+                <div class="bg-green-50 border-l-4 border-green-500 p-4 my-4 rounded-r-lg">
+                    <p class="font-bold text-green-800">¡Lo lograste!</p>
+                    <p class="text-green-700">
+                        Esa URL (algo como <code class="bg-green-100 p-1 rounded">https://mi-app-ia-xxxxxx-ew.a.run.app</code>) es tu enlace público.
+                    </p>
+                </div>
+                <p class="text-gray-700">
+                    Ahora puedes llamar a tu endpoint (ej. `...run.app/generate`) desde cualquier otra aplicación o cliente web para usar tu modelo de IA.
+                </p>
+            </div>
+
+
+        </div>
+
+
+        <!-- Navigation Buttons -->
+        <div class="p-8 bg-gray-50 flex justify-between">
+            <button id="prevButton" class="bg-gray-300 text-gray-700 font-semibold py-2 px-6 rounded-lg shadow hover:bg-gray-400 transition" onclick="navigateStep(-1)" disabled>
+                Anterior
+            </button>
+            <button id="nextButton" class="bg-blue-600 text-white font-semibold py-2 px-6 rounded-lg shadow hover:bg-blue-700 transition" onclick="navigateStep(1)">
+                Siguiente
+            </button>
+        </div>
+    </div>
+
+
+    <script>
+        let currentStep = 1;
+        const totalSteps = 6;
+
+
+        function showStep(step) {
+            // Hide all content
+            document.querySelectorAll('.step-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            // Show current content
+            document.getElementById(`step-content-${step}`).classList.add('active');
+
+
+            // Update stepper navigation
+            for (let i = 1; i <= totalSteps; i++) {
+                const nav = document.getElementById(`step-nav-${i}`);
+                const navDiv = nav.querySelector('div');
+                nav.classList.remove('active', 'completed');
+                navDiv.classList.remove('bg-blue-600', 'text-white', 'border-blue-600', 'bg-green-600', 'border-green-600');
+
+
+                if (i < step) {
+                    nav.classList.add('completed');
+                    navDiv.classList.add('bg-green-600', 'text-white', 'border-green-600');
+                } else if (i === step) {
+                    nav.classList.add('active');
+                    navDiv.classList.add('bg-blue-600', 'text-white', 'border-blue-600');
+                }
+            }
+
+
+            // Update buttons
+            const prevButton = document.getElementById('prevButton');
+            const nextButton = document.getElementById('nextButton');
+
+
+            prevButton.disabled = (step === 1);
+            nextButton.disabled = (step === totalSteps);
+
+
+            if (step === totalSteps) {
+                nextButton.innerText = "Finalizar";
+            } else {
+                nextButton.innerText = "Siguiente";
+            }
+        }
+
+
+        function navigateStep(direction) {
+            currentStep += direction;
+            if (currentStep < 1) currentStep = 1;
+            if (currentStep > totalSteps) currentStep = totalSteps;
+            showStep(currentStep);
+        }
+
+
+        // Initialize on load
+        document.addEventListener("DOMContentLoaded", () => {
+            showStep(currentStep);
+        });
+    </script>
+</body>
+</html>
